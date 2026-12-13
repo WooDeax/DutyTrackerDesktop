@@ -1,0 +1,32 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Markup.Xaml;
+using DutyTracker.ViewModels;
+using DutyTracker.Views;
+
+namespace DutyTracker;
+
+public partial class App : Application
+{
+    public override void Initialize() => AvaloniaXamlLoader.Load(this);
+
+    public override void OnFrameworkInitializationCompleted()
+    {
+        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+        {
+            desktop.MainWindow = new Window
+            {
+                Title = "Дежурства 1-ПО-2",
+                Width = 440, Height = 680, MinWidth = 360, MinHeight = 500,
+                WindowStartupLocation = WindowStartupLocation.CenterScreen,
+                Content = new MainView { DataContext = new MainViewModel() }
+            };
+        }
+        else if (ApplicationLifetime is ISingleViewApplicationLifetime singleView)
+        {
+            singleView.MainView = new MainView { DataContext = new MainViewModel() };
+        }
+        base.OnFrameworkInitializationCompleted();
+    }
+}
