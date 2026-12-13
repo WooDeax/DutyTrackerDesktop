@@ -22,7 +22,7 @@
         <sys:Int32 x:Key="Idx1">1</sys:Int32>
         <sys:Int32 x:Key="Idx2">2</sys:Int32>
       </Grid.Resources>
-      <ScrollViewer IsVisible="{Binding SelectedTabIndex, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={StaticResource Idx0}}" Padding="0" VerticalScrollBarVisibility="Auto"><Border Padding="20,18,20,90">
+      <ScrollViewer IsVisible="{Binding SelectedTabIndex, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={StaticResource Idx0}}" Padding="0" VerticalScrollBarVisibility="Auto"><Border Padding="20,18,20,20">
         <StackPanel Spacing="18">
           <StackPanel Spacing="6">
             <TextBlock Text="{Binding TodaySubheader}" IsVisible="{Binding IsSwitchedToNextDay}" Foreground="{Binding MutedText}" FontSize="14"/>
@@ -54,7 +54,7 @@
           </Border>
         </StackPanel>
       </Border></ScrollViewer>
-      <ScrollViewer IsVisible="{Binding SelectedTabIndex, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={StaticResource Idx1}}" Padding="0" VerticalScrollBarVisibility="Auto"><Border Padding="20,18,20,90">
+      <ScrollViewer IsVisible="{Binding SelectedTabIndex, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={StaticResource Idx1}}" Padding="0" VerticalScrollBarVisibility="Auto"><Border Padding="20,18,20,20">
         <StackPanel Spacing="18">
           <StackPanel Spacing="4"><TextBlock Text="Расписание" FontSize="26" FontWeight="Bold" Foreground="{Binding PrimaryText}"/><TextBlock Text="{Binding WeekRangeLabel}" FontSize="14" Foreground="{Binding MutedText}"/></StackPanel>
           <ItemsControl ItemsSource="{Binding WeekDayTabs}">
@@ -90,7 +90,7 @@
           </Border>
         </StackPanel>
       </Border></ScrollViewer>
-      <ScrollViewer IsVisible="{Binding SelectedTabIndex, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={StaticResource Idx2}}" Padding="0" VerticalScrollBarVisibility="Auto"><Border Padding="20,18,20,90">
+      <ScrollViewer IsVisible="{Binding SelectedTabIndex, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={StaticResource Idx2}}" Padding="0" VerticalScrollBarVisibility="Auto"><Border Padding="20,18,20,20">
         <StackPanel Spacing="14">
           <TextBlock Text="Участники" FontSize="26" FontWeight="Bold" Foreground="{Binding PrimaryText}}"/>
           <Grid ColumnDefinitions="*,Auto"><TextBox Text="{Binding SearchQuery}" Watermark="Поиск по фамилии, имени или номеру"/><Button Grid.Column="1" Content="✕" Command="{Binding ClearSearchCommand}" IsVisible="{Binding SearchQuery, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Margin="6,0,0,0"/></Grid>
